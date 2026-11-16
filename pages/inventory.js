@@ -7,7 +7,8 @@ exports.InventoryPage = class InventoryPage {
 
         this.inventory_items = page.locator('.inventory_item');
 
-        this.product_sort = page.locator('.product_sort_container');
+        //old: this.product_sort = page.locator('.product_sort_container');
+        this.product_sort = page.getByRole('combobox');
 
         this.item_name = page.locator('.inventory_item_name');
         this.item_price = page.locator('.inventory_item_price');

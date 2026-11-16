@@ -22,7 +22,6 @@ test.beforeEach(async ({ page }) => {
   checkoutBtn = checkout.checkout_Btn;
   continueBtn = checkout.continue_Btn;
   finishBtn = checkout.finish_Btn;
-
   firstName = checkout.first_Name;
   lastName = checkout.last_Name;
   zipCode = checkout.zip_Code;

@@ -1,58 +1,61 @@
-
+// @ts-check
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/login';
  
 
 test.describe("Testing Login page that requires a login", () => {
-  let Login;
+  
+  //This is a JSDoc annotation, Unlike ordinary comments, VS Code can read JSDoc annotations and use them for type checking.
+  /** @type {import('../pages/login').LoginPage} */
+  let login;
   test.beforeEach(async ({ page }) => {
-    Login = new LoginPage(page);
-    await Login.gotoLoginPage();
+    login = new LoginPage(page);
+    await login.gotoLoginPage();
   });
 
   test('TC-L01 - Valid login (standard)', async ({ page }) => {
-    await Login.login('standard_user', 'secret_sauce');
+    await login.login('standard_user', 'secret_sauce');
     await expect(page).toHaveURL(/inventory/);
   });
 
   test('TC-L02 - Locked-out user', async ({ page }) => {
-    await Login.login('locked_out_user', 'secret_sauce');
+    await login.login('locked_out_user', 'secret_sauce');
     await expect(page.locator('[data-test="error"]')).
       toContainText('Epic sadface: Sorry, this user has been locked out.');
   });
 
   test('TC-L03 - Empty username and password', async ({ page }) => {
-    await Login.login('', '');
+    await login.login('', '');
     await expect(page.locator('[data-test="error"]')).
       toContainText('Epic sadface: Username is required');
   });
 
   test('TC-L04 - Empty password', async ({ page }) => {
-    await Login.login('standard_user', '');
+    await login.login('standard_user', '');
     await expect(page.locator('[data-test="error"]')).
       toContainText('Epic sadface: Password is required');
   });
 
   test('TC-L05 - Wrong username', async ({ page }) => {
-    await Login.login('wrong_user', 'secret_sauce');
+    await login.login('wrong_user', 'secret_sauce');
     await expect(page.locator('[data-test="error"]')).
       toContainText('Epic sadface: Username and password do not match any user in this service');
   });
 
   test('TC-L06 - Wrong password', async ({ page }) => {
-    await Login.login('standard_user', 'wrong_pass');
+    await login.login('standard_user', 'wrong_pass');
     await expect(page.locator('[data-test="error"]')).
       toContainText('Epic sadface: Username and password do not match any user in this service');
   });
 
   test('TC-L07 - Case sensitivity', async ({ page }) => {
-    await Login.login('STANDARD_USER', 'secret_sauce');
+    await login.login('STANDARD_USER', 'secret_sauce');
     await expect(page.locator('[data-test="error"]')).
       toContainText('Epic sadface: Username and password do not match any user in this service');
   });
 
   test('TC-L08 - Error banner can be closed', async ({ page }) => {
-    await Login.login('STANDARD_USER', 'secret_sauce');
+    await login.login('STANDARD_USER', 'secret_sauce');
     await page.locator('[data-test="error-button"]').click();
     await expect(page.locator('.error-message-container')).toHaveText('');
   });
@@ -65,6 +68,7 @@ test.describe("Testing Login page that requires a login", () => {
   });
 
 });
+
 
 test('TC-L10 - Direct URL access without login', async ({ page }) => {
   await page.goto('https://www.saucedemo.com/inventory.html');

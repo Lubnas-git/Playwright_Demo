@@ -3,7 +3,7 @@ import { LoginPage } from '../pages/login';
 import { InventoryPage } from '../pages/inventory';
 
 let login;
-export let inventory, inventoryItems, productSort,
+let inventory, inventoryItems, productSort,
     itemName, itemPrice, itemDesc,
     shoppingCart, addToCartBtn, removeBtn;
 
@@ -30,10 +30,13 @@ test('TC-I01 - Product list displays', async ({ page }) => {
     const itemLocators = await inventoryItems.all();
 
     for (const itemLocator of itemLocators) {
-        await expect(itemLocator.locator('img')).toBeVisible();
+        // old: await expect(itemLocator.locator('img')).toBeVisible();
+        await expect(itemLocator.getByRole('img')).toBeVisible();
+        
         await expect(itemLocator.locator('.inventory_item_name')).toBeVisible();
         await expect(itemLocator.locator('.inventory_item_description')).toBeVisible();
         await expect(itemLocator.locator('.inventory_item_price')).toBeVisible();
+
         await expect(itemLocator.getByRole('button', { name: 'Add to cart' })).toBeVisible();
     }
 });

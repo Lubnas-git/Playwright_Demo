@@ -8,8 +8,8 @@ let login, inventory, items, itemName, itemPrice, shoppingCart, cart, cartItem, 
 test.beforeEach(async ({ page }) => {
   login = new LoginPage(page);
   await login.completeLogin();
-  inventory = new InventoryPage(page);
 
+  inventory = new InventoryPage(page);
   items = inventory.inventory_items;
   itemName = inventory.item_name;
   itemPrice = inventory.item_price;

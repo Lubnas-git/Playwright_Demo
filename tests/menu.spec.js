@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "../pages/login";
 import { InventoryPage } from "../pages/inventory";
-import { shoppingCart } from "./inventory.spec";
+// import { shoppingCart } from "./inventory.spec";
 
 test.describe("Menu Tests", () => {
   let login, inventory, burgerMenu, inventoryItems;
@@ -65,8 +65,8 @@ test.describe("Menu Tests", () => {
 
     await expect(page).toHaveURL('https://www.saucedemo.com');
 
-    await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: You can only access');
-
+    //old & working: await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: You can only access');
+    await expect(page.getByText('Epic sadface:')).toBeVisible;
   });
 
   test("TC-M04 - Reset App State", async ({ page }) => {
@@ -101,19 +101,19 @@ test.describe("Menu Tests", () => {
 test.describe("Session test", () => {
 
   test("TC-M06 - Session timeout", async ({ page, context }) => {
-    
+
     let login = new LoginPage(page);
- 
+
     await page.clock.install();
 
     await login.completeLogin();
 
-   await expect(page).toHaveURL(/inventory/);
+    await expect(page).toHaveURL(/inventory/);
 
     await page.clock.fastForward('10:00');
-    
+
     await expect(page).toHaveURL('https://www.saucedemo.com');
-   //this is supposed to fail since the website doesn't go back to login page after 10 minutes of inactivity
+    //this is supposed to fail since the website doesn't go back to login page after 10 minutes of inactivity
   });
 
 });

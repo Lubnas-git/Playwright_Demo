@@ -159,7 +159,7 @@ test("TC-CH06 - Overview totals", async ({ page }) => {
 
   await checkoutBtn.click();
 
- //fills the step 2 page info, first, last name and zip code
+  //fills the step 2 page info, first, last name and zip code
   await checkout.inputDetails();
 
   await continueBtn.click();
@@ -202,7 +202,7 @@ test("TC-CH08 - Cancel on overview page", async ({ page }) => {
 
   await expect(page).toHaveURL(/checkout-step-one/);
 
- //fills the step 2 page info, first, last name and zip code
+  //fills the step 2 page info, first, last name and zip code
   await checkout.inputDetails();
 
   await continueBtn.click();
@@ -225,7 +225,7 @@ test("TC-CH09 - Back Home after order", async ({ page }) => {
 
   await expect(page).toHaveURL(/checkout-step-one/);
 
- //fills the step 2 page info, first, last name and zip code
+  //fills the step 2 page info, first, last name and zip code
   await checkout.inputDetails();
 
   await continueBtn.click();
@@ -249,6 +249,7 @@ test("TC-CH09 - Back Home after order", async ({ page }) => {
   await expect(page.locator(".cart_item")).toHaveCount(0);
 });
 
+
 test("TC-CH10 - Checkout with an empty cart", async ({ page }) => {
   await shoppingCart.click();
 
@@ -256,4 +257,29 @@ test("TC-CH10 - Checkout with an empty cart", async ({ page }) => {
 
   await expect(page.getByText("/Error/")).toBeVisible();
   //Real Bug: this test will always fail, since Saucedemo allows to checkout with empty cart!
+});
+
+test("TC-CH11 - Download Order PDF", async ({ page }) => {
+  await items.first().getByRole("button", { name: "Add to cart" }).click();
+
+  await shoppingCart.click();
+
+  await checkoutBtn.click();
+
+  //fills the step 2 page info, first, last name and zip code
+  await checkout.inputDetails();
+
+  await continueBtn.click();
+
+  await finishBtn.click();
+
+  const path = require('path');
+  
+  const downloadPromise = page.waitForEvent('download');
+
+  await page.getByRole('button', {name: 'Generate PDF order'}).click();
+
+  const download = await downloadPromise;
+
+  await download.saveAs(path.join(__dirname, 'downloads', download.suggestedFilename()));
 });

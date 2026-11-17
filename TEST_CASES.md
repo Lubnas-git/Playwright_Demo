@@ -58,6 +58,7 @@ Manual test cases for [SauceDemo](https://www.saucedemo.com/). Each case has an 
 | TC-CH08 | Cancel on overview page | Returns to the Products page |
 | TC-CH09 | Back Home after order | Returns to Products with an empty cart |
 | TC-CH10 | Checkout with an empty cart | Record the actual behavior |
+| TC-CH11 | Download Order PDF | Should download a file |
 
 ## 5. Menu, logout and session
 

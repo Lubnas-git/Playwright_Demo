@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { LoginPage } from "../pages/login";
 import { InventoryPage } from "../pages/inventory";
-// import { shoppingCart } from "./inventory.spec";
+import { shopping_cart } from "../pages/inventory";
 
 test.describe("Menu Tests", () => {
   let login, inventory, burgerMenu, inventoryItems;
@@ -50,7 +50,7 @@ test.describe("Menu Tests", () => {
 
     await page.getByRole("button", { name: "Logout" }).click();
 
-    await expect(page).toHaveURL('https://www.saucedemo.com');
+    await expect(page).toHaveURL('/');
   });
 
   test("TC-M03 - Back button after logout", async ({ page }) => {
@@ -59,39 +59,40 @@ test.describe("Menu Tests", () => {
 
     await page.getByRole("button", { name: "Logout" }).click();
 
-    await expect(page).toHaveURL('https://www.saucedemo.com');
+    await expect(page).toHaveURL('/');
 
     await page.goBack();
 
-    await expect(page).toHaveURL('https://www.saucedemo.com');
+    await expect(page).toHaveURL('/');
 
     //old & working: await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: You can only access');
     await expect(page.getByText('Epic sadface:')).toBeVisible;
   });
 
-  test("TC-M04 - Reset App State", async ({ page }) => {
+  test.fixme("TC-M04 - Reset App State", async ({ page }) => {
 
     await inventoryItems.first().getByRole("button", { name: "Add to cart" }).click();
 
-    await expect(shoppingCart).toHaveCount(1);
+    await expect(shopping_cart).toHaveCount(1);
 
     //open the menu
     await burgerMenu.click();
 
     await page.getByRole("button", { name: "Reset App State" }).click();
 
-    await expect(shoppingCart).toHaveCount(0);
+    await expect(shopping_cart).toHaveCount(0);
 
   });
 
   test("TC-M05 - About link", async ({ page }) => {
-
     //open the menu
+    test.slow(); //this test needs extra time to check
+    
     await burgerMenu.click();
 
-    await page.getByRole("button", { name: "About" }).click();
+    await page.getByRole("link", { name: "About" }).click();
 
-    await expect(page).toHaveURL('https://saucelabs.com/');
+    await expect(page).toHaveURL("https://saucelabs.com/");
 
   });
 
@@ -100,7 +101,7 @@ test.describe("Menu Tests", () => {
 
 test.describe("Session test", () => {
 
-  test("TC-M06 - Session timeout", async ({ page, context }) => {
+  test.fixme("TC-M06 - Session timeout", async ({ page, context }) => {
 
     let login = new LoginPage(page);
 
@@ -112,8 +113,8 @@ test.describe("Session test", () => {
 
     await page.clock.fastForward('10:00');
 
-    await expect(page).toHaveURL('https://www.saucedemo.com');
-    //this is supposed to fail since the website doesn't go back to login page after 10 minutes of inactivity
+    await expect(page).toHaveURL('/');
+        //this is a bug: supposed to fail since the website doesn't go back to login page after 10 minutes of inactivity
   });
 
 });

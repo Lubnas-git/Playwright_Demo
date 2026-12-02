@@ -5,7 +5,7 @@ import { InventoryPage } from '../pages/inventory';
 let login;
 let inventory, inventoryItems, productSort,
     itemName, itemPrice, itemDesc,
-    shoppingCart, addToCartBtn, removeBtn;
+    shoppingCart, shoppingCartBtn, addToCartBtn, removeBtn;
 
 test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
@@ -18,7 +18,8 @@ test.beforeEach(async ({ page }) => {
     itemName = inventory.item_name;
     itemPrice = inventory.item_price;
     itemDesc = inventory.item_description;
-    shoppingCart = inventory.shopping_cart;
+    shoppingCart = inventory.shopping_cart_badge;
+    shoppingCartBtn = inventory.shopping_cart_button;
     addToCartBtn = inventory.add_to_cart_btn;
     removeBtn = inventory.remove_btn;
 });
@@ -32,7 +33,7 @@ test('TC-I01 - Product list displays', async ({ page }) => {
     for (const itemLocator of itemLocators) {
         // old: await expect(itemLocator.locator('img')).toBeVisible();
         await expect(itemLocator.getByRole('img')).toBeVisible();
-        
+
         await expect(itemLocator.locator('.inventory_item_name')).toBeVisible();
         await expect(itemLocator.locator('.inventory_item_description')).toBeVisible();
         await expect(itemLocator.locator('.inventory_item_price')).toBeVisible();
@@ -93,15 +94,16 @@ test('TC-I06 - Open product details', async ({ page }) => {
 test('TC-I07 - Back to products', async ({ page }) => {
 
     await itemName.first().click();
-    await expect(page).toHaveURL(/inventory-item/);
+    await expect(page).toHaveURL(/inventory-item\.html\?id=\d+/);
     await page.getByRole('button', { name: 'Back to products' }).click();
-    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+    await expect(page).toHaveURL('/inventory.html');
 });
 
 test('TC-I08 - Add to cart from list', async ({ page }) => {
     await inventoryItems.first().getByRole('button', { name: 'Add to Cart' }).click();
     await expect(inventoryItems.first().getByRole('button', { name: 'Remove' })).toBeVisible();
-    await expect(shoppingCart).toHaveCount(1);
+    await expect(shoppingCartBtn).toHaveCount(1);
+    await expect(shoppingCart).toHaveText('1');
 });
 
 test('TC-I09 - Remove from list', async ({ page }) => {

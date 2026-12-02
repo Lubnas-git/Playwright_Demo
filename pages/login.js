@@ -13,7 +13,7 @@ exports.LoginPage = class LoginPage {
     }
 
     async gotoLoginPage() {
-        await this.page.goto('https://www.saucedemo.com');
+        await this.page.goto('/'); //playwright takes the baseURL defined in the config file
     }
     async login(username, password) {
         await this.username_textbox.fill(username);

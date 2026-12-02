@@ -71,8 +71,8 @@ test.describe("Testing Login page that requires a login", () => {
 
 
 test('TC-L10 - Direct URL access without login', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/inventory.html');
-  await expect(page).toHaveURL('https://www.saucedemo.com');
+  await page.goto('/inventory.html'); //playwright takes the baseURL defined in the config file and you can add the sub-page name
+  await expect(page).toHaveURL('/'); //playwright takes the baseURL defined in the config file 
 
   await expect(page.locator('[data-test="error"]')).
     toContainText('/inventory.html');

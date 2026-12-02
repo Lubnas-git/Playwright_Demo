@@ -3,7 +3,7 @@ import { LoginPage } from "../pages/login";
 import { InventoryPage } from "../pages/inventory";
 import { CartPage } from "../pages/cart";
 
-let login, inventory, items, itemName, itemPrice, shoppingCart, cart, cartItem, burgerMenu, dynamicCatalog;
+let login, inventory, items, itemName, itemPrice, shoppingCart, shoppingCartBtn, cart, cartItem, burgerMenu, dynamicCatalog;
 
 test.beforeEach(async ({ page }) => {
   login = new LoginPage(page);
@@ -13,7 +13,8 @@ test.beforeEach(async ({ page }) => {
   items = inventory.inventory_items;
   itemName = inventory.item_name;
   itemPrice = inventory.item_price;
-  shoppingCart = inventory.shopping_cart;
+  shoppingCart = inventory.shopping_cart_badge;
+  shoppingCartBtn = inventory.shopping_cart_button;
   burgerMenu = inventory.burger_menu;
   dynamicCatalog = inventory.dynamic_catalog;
 
@@ -40,7 +41,7 @@ test("TC-C01 - View cart with items", async ({ page }) => {
 });
 
 test("TC-C02 - Empty cart", async ({ page }) => {
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await expect(page).toHaveURL(/cart/);
 
@@ -52,7 +53,7 @@ test("TC-C02 - Empty cart", async ({ page }) => {
 test("TC-C03 - Remove item in cart", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
 
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await expect(page).toHaveURL(/cart/);
 
@@ -68,7 +69,7 @@ test("TC-C03 - Remove item in cart", async ({ page }) => {
 test("TC-C04 - Continue Shopping", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
 
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await expect(page).toHaveURL(/cart/);
 
@@ -76,33 +77,33 @@ test("TC-C04 - Continue Shopping", async ({ page }) => {
 
   await expect(page).toHaveURL(/inventory/);
 
-  await expect(shoppingCart.locator(".shopping_cart_badge")).toHaveText("1");
+  await expect(shoppingCart).toHaveText("1");
 });
 
 test("TC-C05 - Cart persists across navigation", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
 
-  await expect(shoppingCart.locator(".shopping_cart_badge")).toHaveText("1");
+  await expect(shoppingCart).toHaveText("1");
 
   await burgerMenu.click();
 
   await dynamicCatalog.click();
   await page.locator('[data-test="dynamic-catalog-lazy-load-link"]').click();
-  await expect(shoppingCart.locator(".shopping_cart_badge")).toHaveText("1");
+  await expect(shoppingCart).toHaveText("1");
 
   await burgerMenu.click();
   await dynamicCatalog.click();
   await page.locator('[data-test="dynamic-catalog-spinner-link"]').click();
-  await expect(shoppingCart.locator(".shopping_cart_badge")).toHaveText("1");
+  await expect(shoppingCart).toHaveText("1");
 
   await burgerMenu.click();
   await dynamicCatalog.click();
   await page.locator('[data-test="dynamic-catalog-slider-link"]').click();
-  await expect(shoppingCart.locator(".shopping_cart_badge")).toHaveText("1");
+  await expect(shoppingCart).toHaveText("1");
 });
 
-test("TC-C06 - Cart badge count", async ({ page }) => {
+test("TC-C06 - Cart badge count", async () => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
   await items.nth(1).getByRole("button", { name: "Add to cart" }).click();
-  await expect(shoppingCart.locator(".shopping_cart_badge")).toHaveText("2");
+  await expect(shoppingCart).toHaveText("2");
 });

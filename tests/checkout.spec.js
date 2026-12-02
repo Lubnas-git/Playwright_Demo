@@ -3,7 +3,7 @@ import { LoginPage } from "../pages/login";
 import { InventoryPage } from "../pages/inventory";
 import { CheckoutPage } from "../pages/checkout";
 
-let login, inventory, items, itemName, itemPrice, shoppingCart, addToCartBtn;
+let login, inventory, items, itemName, itemPrice, shoppingCart, shoppingCartBtn, addToCartBtn;
 
 let checkout, checkoutBtn, continueBtn, finishBtn, firstName, lastName, zipCode;
 
@@ -16,6 +16,7 @@ test.beforeEach(async ({ page }) => {
   itemName = inventory.item_name;
   itemPrice = inventory.item_price;
   shoppingCart = inventory.shopping_cart;
+  shoppingCartBtn = inventory.shopping_cart_button;
   addToCartBtn = inventory.addToCartBtn;
 
   checkout = new CheckoutPage(page);
@@ -30,7 +31,7 @@ test.beforeEach(async ({ page }) => {
 test("TC-CH01 - Checkout with valid info", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
   await items.nth(1).getByRole("button", { name: "Add to cart" }).click();
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -53,7 +54,7 @@ test("TC-CH01 - Checkout with valid info", async ({ page }) => {
 
 test("TC-CH02 - Empty first name", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -67,7 +68,7 @@ test("TC-CH02 - Empty first name", async ({ page }) => {
 });
 test("TC-CH03 - Empty Last name", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -84,7 +85,7 @@ test("TC-CH03 - Empty Last name", async ({ page }) => {
 
 test("TC-CH04 - Empty ZIP code", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -103,7 +104,7 @@ test("TC-CH04 - Empty ZIP code", async ({ page }) => {
 
 test("TC-CH05 - All fields empty", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -128,7 +129,7 @@ test("TC-CH06 - Overview totals", async ({ page }) => {
 
   let firstItemPrice = parseFloat(firstItemPriceText.replace("$", ""));
 
-  console.log("first: " + firstItemPrice);
+  //console.log("first: " + firstItemPrice);
 
   await items.first().getByRole("button", { name: "Add to cart" }).click();
 
@@ -139,23 +140,23 @@ test("TC-CH06 - Overview totals", async ({ page }) => {
 
   let secondItemPrice = parseFloat(secondItemPriceText.replace("$", ""));
 
-  console.log("Second: " + secondItemPrice);
+  //console.log("Second: " + secondItemPrice);
 
   await items.nth(1).getByRole("button", { name: "Add to cart" }).click();
 
   let subtotal = firstItemPrice + secondItemPrice;
   let roundedSubtotalNumber = Number(subtotal.toFixed(2));
-  console.log("Rounded sub: " + roundedSubtotalNumber);
+ // console.log("Rounded sub: " + roundedSubtotalNumber);
 
   let tax = subtotal * 0.08;
   let roundedTaxNumber = Number(tax.toFixed(2));
-  console.log("Rounded tax: " + roundedTaxNumber);
+  //console.log("Rounded tax: " + roundedTaxNumber);
 
   let total = subtotal + tax;
   let roundedTotalNumber = Number(total.toFixed(2));
-  console.log("Rounded total: " + roundedTotalNumber);
+ // console.log("Rounded total: " + roundedTotalNumber);
 
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -181,7 +182,7 @@ test("TC-CH06 - Overview totals", async ({ page }) => {
 
 test("TC-CH07 - Cancel on information page", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -196,7 +197,7 @@ test("TC-CH07 - Cancel on information page", async ({ page }) => {
 
 test("TC-CH08 - Cancel on overview page", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -219,7 +220,7 @@ test("TC-CH08 - Cancel on overview page", async ({ page }) => {
 test("TC-CH09 - Back Home after order", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
 
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -244,14 +245,14 @@ test("TC-CH09 - Back Home after order", async ({ page }) => {
 
   await expect(page).toHaveURL(/inventory/);
 
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await expect(page.locator(".cart_item")).toHaveCount(0);
 });
 
 
 test("TC-CH10 - Checkout with an empty cart", async ({ page }) => {
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -262,7 +263,7 @@ test("TC-CH10 - Checkout with an empty cart", async ({ page }) => {
 test("TC-CH11 - Download Order PDF", async ({ page }) => {
   await items.first().getByRole("button", { name: "Add to cart" }).click();
 
-  await shoppingCart.click();
+  await shoppingCartBtn.click();
 
   await checkoutBtn.click();
 
@@ -274,10 +275,10 @@ test("TC-CH11 - Download Order PDF", async ({ page }) => {
   await finishBtn.click();
 
   const path = require('path');
-  
+
   const downloadPromise = page.waitForEvent('download');
 
-  await page.getByRole('button', {name: 'Generate PDF order'}).click();
+  await page.getByRole('button', { name: 'Generate PDF order' }).click();
 
   const download = await downloadPromise;
 

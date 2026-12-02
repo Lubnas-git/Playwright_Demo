@@ -1,4 +1,3 @@
-//this class is unused
 
 exports.InventoryPage = class InventoryPage {
     constructor(page) {
@@ -14,13 +13,15 @@ exports.InventoryPage = class InventoryPage {
         this.item_price = page.locator('.inventory_item_price');
         this.item_description = page.locator('.inventory_item_desc');
 
-        this.shopping_cart = page.locator('.shopping_cart_link');
-
+        this.shopping_cart_badge = page.locator('.shopping_cart_badge');
+        this.shopping_cart_button = page.getByRole("button", {
+            name: /Cart/
+        });
         //this.addToCartBtn = this.inventory_items.getByRole("button", { name: "Add to cart" });
 
         this.burger_menu = page.getByRole("button", { name: "Open Menu" });
-        
-        this.dynamic_catalog = page.getByRole('button',{name: 'Dynamic Catalog'});
-     }
+
+        this.dynamic_catalog = page.getByRole('button', { name: 'Dynamic Catalog' });
+    }
 
 }

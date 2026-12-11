@@ -1,10 +1,9 @@
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/login";
-import { InventoryPage } from "../pages/inventory";
-import { shopping_cart } from "../pages/inventory";
+import { LoginPage } from "../../pages/login";
+import { InventoryPage } from "../../pages/inventory";
 
 test.describe("Menu Tests", () => {
-  let login, inventory, burgerMenu, inventoryItems;
+  let login, inventory, burgerMenu, inventoryItems, shoppingCart;
   test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);
     await login.completeLogin();
@@ -13,6 +12,7 @@ test.describe("Menu Tests", () => {
     inventory = new InventoryPage(page);
     burgerMenu = inventory.burger_menu;
     inventoryItems = inventory.inventory_items;
+    shoppingCart = inventory.shopping_cart_badge;
   });
 
   test("TC-M01 - Open and close the side menu", async ({ page }) => {
@@ -73,21 +73,21 @@ test.describe("Menu Tests", () => {
 
     await inventoryItems.first().getByRole("button", { name: "Add to cart" }).click();
 
-    await expect(shopping_cart).toHaveCount(1);
+    await expect(shoppingCart).toHaveCount(1);
 
     //open the menu
     await burgerMenu.click();
 
     await page.getByRole("button", { name: "Reset App State" }).click();
 
-    await expect(shopping_cart).toHaveCount(0);
+    await expect(shoppingCart).toHaveCount(0);
 
   });
 
   test("TC-M05 - About link", async ({ page }) => {
     //open the menu
     test.slow(); //this test needs extra time to check
-    
+
     await burgerMenu.click();
 
     await page.getByRole("link", { name: "About" }).click();
@@ -114,7 +114,7 @@ test.describe("Session test", () => {
     await page.clock.fastForward('10:00');
 
     await expect(page).toHaveURL('/');
-        //this is a bug: supposed to fail since the website doesn't go back to login page after 10 minutes of inactivity
+    //this is a bug: supposed to fail since the website doesn't go back to login page after 10 minutes of inactivity
   });
 
 });

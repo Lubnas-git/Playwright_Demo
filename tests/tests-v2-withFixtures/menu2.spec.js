@@ -9,7 +9,7 @@ test.describe("Menu Tests", () => {
         inventory = new InventoryPage(LoggedInPage);
         burgerMenu = inventory.burger_menu;
         inventoryItems = inventory.inventory_items;
-        shoppingCart = inventory.shopping_cart;
+        shoppingCart = inventory.shopping_cart_badge;
 
     });
 

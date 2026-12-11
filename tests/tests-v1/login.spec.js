@@ -1,12 +1,12 @@
 // @ts-check
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/login';
+import { LoginPage } from '../../pages/login';
  
 
 test.describe("Testing Login page that requires a login", () => {
   
   //This is a JSDoc annotation, Unlike ordinary comments, VS Code can read JSDoc annotations and use them for type checking.
-  /** @type {import('../pages/login').LoginPage} */
+  /** @type {import('../../pages/login').LoginPage} */
   let login;
   test.beforeEach(async ({ page }) => {
     login = new LoginPage(page);

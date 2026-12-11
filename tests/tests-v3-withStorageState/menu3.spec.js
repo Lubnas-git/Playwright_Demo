@@ -1,0 +1,114 @@
+//To run this file, you need to use this command: npx playwright test menu3.spec.js --project=Auth   
+import { test, expect } from "@playwright/test";
+import { InventoryPage } from "../../pages/inventory";
+
+test.describe("Menu Tests", () => {
+  let login, inventory, burgerMenu, inventoryItems, shoppingCart;
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/inventory.html');
+    inventory = new InventoryPage(page);
+    burgerMenu = inventory.burger_menu;
+    inventoryItems = inventory.inventory_items;
+    shoppingCart = inventory.shopping_cart_badge;
+  });
+
+  test("TC-M01 - Open and close the side menu", async ({ page }) => {
+    //open the menu
+    await burgerMenu.click();
+
+    await expect(page.getByText("All Items")).toBeVisible();
+
+    await expect(page.getByText("About")).toBeVisible();
+
+    await expect(page.getByText("Dynamic Catalog")).toBeVisible();
+
+    await expect(page.getByText("Logout")).toBeVisible();
+
+    await expect(page.getByText("Reset App State")).toBeVisible();
+
+    //close the menu
+    await page.getByRole("button", { name: "Close Menu" }).click();
+
+    await expect(page.getByText("All Items")).toBeHidden();
+
+    await expect(page.getByText("About")).toBeHidden();
+
+    await expect(page.getByText("Dynamic Catalog")).toBeHidden();
+
+    await expect(page.getByText("Logout")).toBeHidden();
+
+    await expect(page.getByText("Reset App State")).toBeHidden();
+
+  });
+
+  test("TC-M02 - Logout", async ({ page }) => {
+    //open the menu
+    await burgerMenu.click();
+
+    await page.getByRole("button", { name: "Logout" }).click();
+
+    await expect(page).toHaveURL('/');
+  });
+
+  test("TC-M03 - Back button after logout", async ({ page }) => {
+    //open the menu
+    await burgerMenu.click();
+
+    await page.getByRole("button", { name: "Logout" }).click();
+
+    await expect(page).toHaveURL('/');
+
+    await page.goBack();
+
+    await expect(page).toHaveURL('/');
+
+    //old & working: await expect(page.locator('[data-test="error"]')).toContainText('Epic sadface: You can only access');
+    await expect(page.getByText('Epic sadface:')).toBeVisible;
+  });
+
+  test("TC-M04 - Reset App State", async ({ page }) => {
+
+    await inventoryItems.first().getByRole("button", { name: "Add to cart" }).click();
+
+    await expect(shoppingCart).toHaveCount(1);
+
+    //open the menu
+    await burgerMenu.click();
+
+    await page.getByRole("button", { name: "Reset App State" }).click();
+
+    await expect(shoppingCart).toHaveCount(0);
+
+  });
+
+  test("TC-M05 - About link", async ({ page }) => {
+    //open the menu
+    test.slow(); //this test needs extra time to check
+
+    await burgerMenu.click();
+
+    await page.getByRole("link", { name: "About" }).click();
+
+    await expect(page).toHaveURL("https://saucelabs.com/");
+
+  });
+
+});
+
+
+test.describe("Session test", () => {
+
+  test("TC-M06 - Session timeout", async ({ page }) => {
+    await page.goto('/inventory.html');
+
+    await page.clock.install();
+
+    await expect(page).toHaveURL(/inventory/);
+
+    await page.clock.fastForward('10:00');
+
+    await expect(page).toHaveURL('/');
+    //this is a bug: supposed to fail since the website doesn't go back to login page after 10 minutes of inactivity
+  });
+
+});

@@ -1,14 +1,12 @@
+//To run this file, you need to use this command: npx playwright test cart3.spec.js --project=Auth   
 import { test, expect } from "@playwright/test";
-import { LoginPage } from "../pages/login";
-import { InventoryPage } from "../pages/inventory";
-import { CartPage } from "../pages/cart";
+import { InventoryPage } from "../../pages/inventory";
+import { CartPage } from "../../pages/cart";
 
-let login, inventory, items, itemName, itemPrice, shoppingCart, shoppingCartBtn, cart, cartItem, burgerMenu, dynamicCatalog;
+let inventory, items, itemName, itemPrice, shoppingCart, shoppingCartBtn, cart, cartItem, burgerMenu, dynamicCatalog;
 
 test.beforeEach(async ({ page }) => {
-  login = new LoginPage(page);
-  await login.completeLogin();
-
+  await page.goto('/inventory.html');
   inventory = new InventoryPage(page);
   items = inventory.inventory_items;
   itemName = inventory.item_name;

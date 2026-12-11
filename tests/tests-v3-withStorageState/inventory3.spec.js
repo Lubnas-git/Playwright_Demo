@@ -1,17 +1,13 @@
+//To run this file, you need to use this command: npx playwright test inventory3.spec.js --project=Auth   
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/login';
-import { InventoryPage } from '../pages/inventory';
+import { InventoryPage } from '../../pages/inventory';
 
-let login;
 let inventory, inventoryItems, productSort,
     itemName, itemPrice, itemDesc,
     shoppingCart, shoppingCartBtn, addToCartBtn, removeBtn;
 
 test.beforeEach(async ({ page }) => {
-    login = new LoginPage(page);
-    await login.completeLogin();
-    await expect(page).toHaveURL(/inventory/);
-
+    await page.goto('/inventory.html');
     inventory = new InventoryPage(page);
     inventoryItems = inventory.inventory_items;
     productSort = inventory.product_sort;
@@ -25,7 +21,6 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('TC-I01 - Product list displays', async ({ page }) => {
-    //const items = inventoryItems
     await expect(inventoryItems).toHaveCount(6);
 
     const itemLocators = await inventoryItems.all();

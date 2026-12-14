@@ -176,7 +176,7 @@ npx playwright test tests/tests-v2-withFixtures/
 ```
 
 ```bash
-npx playwright test tests/tests-v3-withStorageState/
+npx playwright test tests/tests-v3-withStorageState/ --project=StorageState-Chromium
 ```
 
 Run a specific test file:

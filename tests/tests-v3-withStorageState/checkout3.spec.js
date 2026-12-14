@@ -1,4 +1,4 @@
-//To run this file, you need to use this command: npx playwright test checkout3.spec.js --project=Auth   
+//To run this file, you need to use this command: npx playwright test checkout3.spec.js --project=StorageState-Chromium  
 import { test, expect } from "@playwright/test";
 import { InventoryPage } from "../../pages/inventory";
 import { CheckoutPage } from "../../pages/checkout";

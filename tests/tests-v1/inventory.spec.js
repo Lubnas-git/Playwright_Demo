@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }) => {
     removeBtn = inventory.remove_btn;
 });
 
-test('TC-I01 - Product list displays', async ({ page }) => {
+test('TC-I01 - Product list displays', async () => {
     //const items = inventoryItems
     await expect(inventoryItems).toHaveCount(6);
 
@@ -42,7 +42,7 @@ test('TC-I01 - Product list displays', async ({ page }) => {
     }
 });
 
-test('TC-I02 - Sort by Name (A to Z)', async ({ page }) => {
+test('TC-I02 - Sort by Name (A to Z)', async () => {
 
     await productSort.selectOption('az');
     const actualNames = await itemName.allTextContents();
@@ -50,7 +50,7 @@ test('TC-I02 - Sort by Name (A to Z)', async ({ page }) => {
     expect(actualNames).toEqual(expectedNames);
 });
 
-test('TC-I03 - Sort by Name (Z to A)', async ({ page }) => {
+test('TC-I03 - Sort by Name (Z to A)', async () => {
 
     await productSort.selectOption('za');
     const actualNames = await itemName.allTextContents();
@@ -58,7 +58,7 @@ test('TC-I03 - Sort by Name (Z to A)', async ({ page }) => {
     expect(actualNames).toEqual(expectedNames);
 });
 
-test('TC-I04 - Sort by Price (low to high)', async ({ page }) => {
+test('TC-I04 - Sort by Price (low to high)', async () => {
     await productSort.selectOption('lohi');
     const actualPrices = await itemPrice.allTextContents();
     const expectedPrices = [...actualPrices].sort((a, b) => {
@@ -67,7 +67,7 @@ test('TC-I04 - Sort by Price (low to high)', async ({ page }) => {
     expect(actualPrices).toEqual(expectedPrices);
 });
 
-test('TC-I05 - Sort by Price (high to low)', async ({ page }) => {
+test('TC-I05 - Sort by Price (high to low)', async () => {
     await productSort.selectOption('hilo');
     const actualPrices = await itemPrice.allTextContents();
     const expectedPrices = [...actualPrices].sort((a, b) => {
@@ -99,14 +99,14 @@ test('TC-I07 - Back to products', async ({ page }) => {
     await expect(page).toHaveURL('/inventory.html');
 });
 
-test('TC-I08 - Add to cart from list', async ({ page }) => {
+test('TC-I08 - Add to cart from list', async () => {
     await inventoryItems.first().getByRole('button', { name: 'Add to Cart' }).click();
     await expect(inventoryItems.first().getByRole('button', { name: 'Remove' })).toBeVisible();
     await expect(shoppingCartBtn).toHaveCount(1);
     await expect(shoppingCart).toHaveText('1');
 });
 
-test('TC-I09 - Remove from list', async ({ page }) => {
+test('TC-I09 - Remove from list', async () => {
     await inventoryItems.first().getByRole('button', { name: 'Add to Cart' }).click();
     await inventoryItems.first().getByRole('button', { name: 'Remove' }).click();
     await expect(inventoryItems.first().getByRole('button', { name: 'Add to Cart' })).toBeVisible();

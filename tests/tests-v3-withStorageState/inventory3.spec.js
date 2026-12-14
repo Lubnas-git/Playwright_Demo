@@ -1,10 +1,10 @@
-//To run this file, you need to use this command: npx playwright test inventory3.spec.js --project=Auth   
+//To run this file, you need to use this command: npx playwright test inventory3.spec.js --project=StorageState-Chromium   
 import { test, expect } from '@playwright/test';
 import { InventoryPage } from '../../pages/inventory';
 
 let inventory, inventoryItems, productSort,
     itemName, itemPrice, itemDesc,
-    shoppingCart, shoppingCartBtn, addToCartBtn, removeBtn;
+    shoppingCart, shoppingCartBtn;
 
 test.beforeEach(async ({ page }) => {
     await page.goto('/inventory.html');
@@ -16,11 +16,9 @@ test.beforeEach(async ({ page }) => {
     itemDesc = inventory.item_description;
     shoppingCart = inventory.shopping_cart_badge;
     shoppingCartBtn = inventory.shopping_cart_button;
-    addToCartBtn = inventory.add_to_cart_btn;
-    removeBtn = inventory.remove_btn;
 });
 
-test('TC-I01 - Product list displays', async ({ page }) => {
+test('TC-I01 - Product list displays', async () => {
     await expect(inventoryItems).toHaveCount(6);
 
     const itemLocators = await inventoryItems.all();
@@ -37,7 +35,7 @@ test('TC-I01 - Product list displays', async ({ page }) => {
     }
 });
 
-test('TC-I02 - Sort by Name (A to Z)', async ({ page }) => {
+test('TC-I02 - Sort by Name (A to Z)', async () => {
 
     await productSort.selectOption('az');
     const actualNames = await itemName.allTextContents();
@@ -45,7 +43,7 @@ test('TC-I02 - Sort by Name (A to Z)', async ({ page }) => {
     expect(actualNames).toEqual(expectedNames);
 });
 
-test('TC-I03 - Sort by Name (Z to A)', async ({ page }) => {
+test('TC-I03 - Sort by Name (Z to A)', async () => {
 
     await productSort.selectOption('za');
     const actualNames = await itemName.allTextContents();
@@ -53,7 +51,7 @@ test('TC-I03 - Sort by Name (Z to A)', async ({ page }) => {
     expect(actualNames).toEqual(expectedNames);
 });
 
-test('TC-I04 - Sort by Price (low to high)', async ({ page }) => {
+test('TC-I04 - Sort by Price (low to high)', async () => {
     await productSort.selectOption('lohi');
     const actualPrices = await itemPrice.allTextContents();
     const expectedPrices = [...actualPrices].sort((a, b) => {
@@ -62,7 +60,7 @@ test('TC-I04 - Sort by Price (low to high)', async ({ page }) => {
     expect(actualPrices).toEqual(expectedPrices);
 });
 
-test('TC-I05 - Sort by Price (high to low)', async ({ page }) => {
+test('TC-I05 - Sort by Price (high to low)', async () => {
     await productSort.selectOption('hilo');
     const actualPrices = await itemPrice.allTextContents();
     const expectedPrices = [...actualPrices].sort((a, b) => {
@@ -94,14 +92,14 @@ test('TC-I07 - Back to products', async ({ page }) => {
     await expect(page).toHaveURL('/inventory.html');
 });
 
-test('TC-I08 - Add to cart from list', async ({ page }) => {
+test('TC-I08 - Add to cart from list', async () => {
     await inventoryItems.first().getByRole('button', { name: 'Add to Cart' }).click();
     await expect(inventoryItems.first().getByRole('button', { name: 'Remove' })).toBeVisible();
     await expect(shoppingCartBtn).toHaveCount(1);
     await expect(shoppingCart).toHaveText('1');
 });
 
-test('TC-I09 - Remove from list', async ({ page }) => {
+test('TC-I09 - Remove from list', async () => {
     await inventoryItems.first().getByRole('button', { name: 'Add to Cart' }).click();
     await inventoryItems.first().getByRole('button', { name: 'Remove' }).click();
     await expect(inventoryItems.first().getByRole('button', { name: 'Add to Cart' })).toBeVisible();
